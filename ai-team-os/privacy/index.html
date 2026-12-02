@@ -99,7 +99,7 @@
     <span class="zh">ai-team-os 隱私權政策</span>
   </h1>
   <div class="meta">
-    <b>Last updated / 最後更新日期：</b>2026-11-25<br>
+    <b>Last updated / 最後更新日期：</b>2026-12-02<br>
     <b>Publisher / 發行者：</b>te56789<br>
     <b>Applies to / 適用範圍：</b>ai-team-os, Windows desktop application (Microsoft Store and public release builds)
   </div>
@@ -225,8 +225,8 @@
     <tbody>
       <tr>
         <td>AI step planning (「讓 AI 排步驟」, only when you press it)</td>
-        <td>The sentence you wrote on the New task page and a fixed instruction text (on Windows it also says the computer runs Windows, so the command examples fit). If you picked a project whose folder is a git repository, also the number of files in its latest commit and the list of their names (names only, relative to the project folder, at most 200; never file contents, never the full folder path on your computer, never the project's name). Names longer than 200 characters or containing invisible characters are not sent.</td>
-        <td>The default model for agent steps, set in the platform settings under Settings → 「進階」 (Advanced). A local Ollama model whose weights are on this computer keeps it on your computer. Any other model sends it to that provider or address, and before every such request the desktop app asks you in its own confirmation window, which names the model and lists every file name that would be sent. Only a draft comes back: nothing is run until you press 「開始執行」 (Start), which asks again.</td>
+        <td>The sentence you wrote on the New task page and a fixed instruction text (on Windows it also says the computer runs Windows, so the command examples fit). If you picked a project whose folder is a git repository, also the number of files in its latest commit and the list of their names (names only, relative to the project folder, at most 200; never file contents, never the full folder path on your computer, never the project's name). Names longer than 200 characters or containing invisible characters are not sent. If you picked a project, also its level (Prototype / Standard / Production / Critical) and, when a standard starting template is chosen for it, the template's name and version and the names of the template items it still lacks, deliberately skips, or that cannot be checked (names from the built-in template list only; never the reasons you wrote, never the project's name).</td>
+        <td>The default model for agent steps, set in the platform settings under Settings → 「進階」 (Advanced). A local Ollama model whose weights are on this computer keeps it on your computer. Any other model sends it to that provider or address, and before every such request the desktop app asks you in its own confirmation window, which names the model and lists every file name and template item that would be sent. Only a draft comes back: nothing is run until you press 「開始執行」 (Start), which asks again.</td>
       </tr>
       <tr>
         <td>Chat</td>
@@ -477,8 +477,8 @@
     <tbody>
       <tr>
         <td>讓 AI 排步驟（按了才會送）</td>
-        <td>你在新任務頁寫的那一句，加上一段固定的說明文字（Windows 上會多一句「這台電腦是 Windows」，讓命令的寫法對得上）。選了專案、而且專案資料夾是 git repo 的話，再加上最新提交裡共有幾個檔和檔名清單（只有名字、專案資料夾裡的相對路徑、最多 200 個；不送檔案內容、不送這台電腦上資料夾的完整路徑、不送專案名稱）。超過 200 字或有看不見的字的檔名不送。</td>
-        <td>設定 →「進階」平台設定裡 agent 步驟的預設模型。本機 Ollama 模型、而且權重就在這台電腦上，資料不會離開這台電腦。其他模型會把資料送到那一家或那個位址，每一次送之前桌面程式都會跳自己的確認視窗，寫明是哪顆模型，並列出會送出的每一個檔名。拿回來的只有一份草稿：你按「開始執行」才會跑（那時候還會再確認一次）。</td>
+        <td>你在新任務頁寫的那一句，加上一段固定的說明文字（Windows 上會多一句「這台電腦是 Windows」，讓命令的寫法對得上）。選了專案、而且專案資料夾是 git repo 的話，再加上最新提交裡共有幾個檔和檔名清單（只有名字、專案資料夾裡的相對路徑、最多 200 個；不送檔案內容、不送這台電腦上資料夾的完整路徑、不送專案名稱）。超過 200 字或有看不見的字的檔名不送。選了專案的話，也會送它的等級（試做／一般／正式／關鍵），以及有選標準開工範本時的範本名稱、版本、還缺的、寫了不照做的或看不出來的項目名稱（都是內建範本清單裡的名字；不送你寫的理由、不送專案名稱）。</td>
+        <td>設定 →「進階」平台設定裡 agent 步驟的預設模型。本機 Ollama 模型、而且權重就在這台電腦上，資料不會離開這台電腦。其他模型會把資料送到那一家或那個位址，每一次送之前桌面程式都會跳自己的確認視窗，寫明是哪顆模型，並列出會送出的每一個檔名與範本項目。拿回來的只有一份草稿：你按「開始執行」才會跑（那時候還會再確認一次）。</td>
       </tr>
       <tr>
         <td>對話</td>
@@ -613,7 +613,7 @@
 </section>
 
 <footer>
-  ai-team-os Privacy Policy · ai-team-os 隱私權政策 · Last updated 2026-11-25 · Publisher te56789<br>
+  ai-team-os Privacy Policy · ai-team-os 隱私權政策 · Last updated 2026-12-02 · Publisher te56789<br>
   This page is a product compliance document, not legal advice. ／ 本頁是產品合規文件，不等於法律意見。
 </footer>
 
