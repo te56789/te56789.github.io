@@ -157,11 +157,11 @@
     <dt>How do I stop everything at once?</dt>
     <dd>Press 「全部停」 (Stop all) at the top. It turns off unattended mode and auto-resume, stops running tasks, chats, roundtables and re-reviews, and rejects every approval that is waiting. It only stops things, so it does not ask for confirmation.</dd>
     <dt>Where is my data, and how do I back it up?</dt>
-    <dd>Everything stays on this computer (the folders are listed under Known limitations below). Under Settings → 「備份與資料」 (Backup and data) you can create a backup, check one and restore one. A backup is also made automatically the first time you open the application each day and before a version change; the automatic ones keep the latest seven. Backups sit in the <code>ai-team-os-backups</code> folder next to the data folder, so you can copy them elsewhere for safekeeping.</dd>
+    <dd>The application's data (settings, keys, runs, chats, memory) is stored on this computer; the folders are listed under Known limitations below. What you send to a cloud model or post to GitHub goes to that service (see Privacy questions). Under Settings → 「備份與資料」 (Backup and data) you can create a backup, check one and restore one. A backup is also made automatically the first time you open the application each day and before a version change; the automatic ones keep the latest seven. If you set <code>TEAMOS_HOME</code> yourself, automatic backups are off by default; set <code>TEAMOS_AUTO_BACKUP=1</code> to turn them on. Backups sit in the <code>ai-team-os-backups</code> folder next to the data folder, so you can copy them elsewhere for safekeeping.</dd>
     <dt>A local model does not answer, or answers with nothing.</dt>
     <dd>Check that Ollama is running and that the model is written as <code>ollama/&lt;model&gt;</code>. The health check under Settings → 「備份與資料」 shows whether Ollama answers.</dd>
     <dt>Are packages and plug-in tools safe to install?</dt>
-    <dd>Packages come from an <code>.atm</code> file or from the official package catalog (Beta). Before installing, the application shows the signature, the trust level, the permissions and the contents, and asks you to confirm. A package that is unsigned, or signed by a key that is not on the trust list, installs only in developer mode. Plug-in tools run in a sandbox: they cannot reach your files, the network, other programs or your keys, and see only the input you give them. Nothing is downloaded or updated on its own.</dd>
+    <dd>Packages come from an <code>.atm</code> file or from the official package catalog (Beta). Before installing, the application shows the signature, the trust level, the permissions and the contents, and asks you to confirm. A package that is unsigned, or signed by a key that is not on the trust list, installs only in developer mode. Plug-in tools run in a sandbox: they cannot reach your files, the network, other programs or your keys, and see only the input you give them and their own package's files. Nothing is downloaded or updated on its own.</dd>
     <dt>How do I hand work over to someone else?</dt>
     <dd>Open the run and use 「交給下一個人（交接包）」 (Hand over) to build a handoff package. Export it as a file, or post it to a GitHub issue or pull request (this needs a GitHub token). The other person receives it in 「交接收件匣」 (Handoff inbox) under 「我的任務」 (My tasks) and accepts it or sends it back. There is no cloud sync and no team account.</dd>
     <dt>Does the application update itself?</dt>
@@ -313,11 +313,11 @@
     <dt>想一次停下所有東西？</dt>
     <dd>按頂部的「全部停」：無人值守、自動續跑關掉，正在跑的任務、對話、圓桌、再審議停下，在等的批准一律拒絕。它只停不開，所以不會跳確認視窗。</dd>
     <dt>資料存在哪裡？怎麼備份？</dt>
-    <dd>全部存在這台電腦（資料夾位置見下面「已知限制」第一列）。設定 →「備份與資料」可以建一份備份、檢查、還原；每天第一次開程式、換版本之前也會自動建一份，自動的只留最新 7 份。備份放在資料家旁邊的 <code>ai-team-os-backups</code> 資料夾，要另外保存就複製到別的地方。</dd>
+    <dd>App 的資料（設定、金鑰、執行紀錄、對話、記憶）都存在這台電腦，資料夾位置見下面「已知限制」第一列；送給雲端模型、貼到 GitHub 的內容會送到那一家（見「隱私問題」）。設定 →「備份與資料」可以建一份備份、檢查、還原；每天第一次開程式、換版本之前也會自動建一份，自動的只留最新 7 份。自己設了 <code>TEAMOS_HOME</code> 的話，自動備份預設關著，要開就設 <code>TEAMOS_AUTO_BACKUP=1</code>。備份放在資料家旁邊的 <code>ai-team-os-backups</code> 資料夾，要另外保存就複製到別的地方。</dd>
     <dt>本機模型沒反應，或回空白？</dt>
     <dd>先確認 Ollama 有開著，模型名稱寫成 <code>ollama/&lt;模型名&gt;</code>。設定 →「備份與資料」的體檢會寫 Ollama 有沒有回應。</dd>
     <dt>套件和外掛工具裝了安全嗎？</dt>
-    <dd>套件從 <code>.atm</code> 檔或官方的套件目錄（Beta）安裝。裝之前會列出簽章、信任等級、權限和內容，要你確認；沒簽章、或簽的鑰匙不在信任清單上的，只有開發者模式裝得進去。外掛工具在沙箱裡跑，碰不到檔案、網路、別的程式和金鑰，只拿得到你給它的輸入。套件不會自己下載或更新。</dd>
+    <dd>套件從 <code>.atm</code> 檔或官方的套件目錄（Beta）安裝。裝之前會列出簽章、信任等級、權限和內容，要你確認；沒簽章、或簽的鑰匙不在信任清單上的，只有開發者模式裝得進去。外掛工具在沙箱裡跑，碰不到檔案、網路、別的程式和金鑰，只拿得到你給它的輸入和它自己套件裡的檔。套件不會自己下載或更新。</dd>
     <dt>怎麼把工作交給別人？</dt>
     <dd>打開那一趟，按「交給下一個人（交接包）」組一份交接包，匯出成檔交給對方，或貼到 GitHub 的 Issue／PR（要先存 GitHub token）。對方在「我的任務」的「交接收件匣」收下，選接手或退回。沒有雲端同步，也沒有團隊帳號。</dd>
     <dt>程式會自己更新嗎？</dt>
