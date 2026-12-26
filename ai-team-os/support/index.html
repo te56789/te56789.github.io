@@ -78,6 +78,8 @@
   .toc{margin:0;padding:0;list-style:none;columns:2;column-gap:22px}
   .toc li{margin:3px 0;font-size:14px;break-inside:avoid}
   .todo{color:#ffe1a3;font-weight:700}
+  dl.faq dt{font-weight:700;color:#cde0ff;margin:16px 0 4px}
+  dl.faq dd{margin:0 0 4px}
   @media(max-width:620px){
     .wrap{padding:24px 14px 64px}
     header.top{padding:22px}
@@ -91,7 +93,7 @@
   @media print{
     body{background:#fff;color:#111}
     section,header.top{border-color:#ccc;background:#fff}
-    p,li,td,th,h1,h2,h3{color:#111}
+    p,li,td,th,h1,h2,h3,dt,dd{color:#111}
     a{color:#0645ad}
     .langbar{display:none}
   }
@@ -124,31 +126,56 @@
 
   <ol class="toc">
     <li><a href="#en-1">1. Before you report</a></li>
-    <li><a href="#en-2">2. Report a bug</a></li>
-    <li><a href="#en-3">3. Report inappropriate AI-generated content</a></li>
-    <li><a href="#en-4">4. Security vulnerabilities</a></li>
-    <li><a href="#en-5">5. Privacy questions</a></li>
-    <li><a href="#en-6">6. Known limitations</a></li>
-    <li><a href="#en-7">7. Versions and updates</a></li>
-    <li><a href="#en-8">8. Contact summary</a></li>
+    <li><a href="#en-faq">2. Frequently asked questions</a></li>
+    <li><a href="#en-2">3. Report a bug</a></li>
+    <li><a href="#en-3">4. Report inappropriate AI-generated content</a></li>
+    <li><a href="#en-4">5. Security vulnerabilities</a></li>
+    <li><a href="#en-5">6. Privacy questions</a></li>
+    <li><a href="#en-6">7. Known limitations</a></li>
+    <li><a href="#en-7">8. Versions and updates</a></li>
+    <li><a href="#en-8">9. Contact summary</a></li>
   </ol>
 
   <h3 id="en-1">1. Before you report</h3>
   <p>These checks solve most reports:</p>
   <ul>
     <li><b>Look it up in the application.</b> 「使用手冊」 (User manual) in the sidebar, just above 「設定」 (Settings), explains each feature with steps and warnings, and <b>Ctrl+K</b> (「找東西」, Find) jumps to any page, setting or manual chapter. If you are just starting, 「先做這 3 步」 at the top of the start page (connect an AI model, create a project, try a task) ticks off each step from the actual state of this computer.</li>
-    <li><b>Run the health check.</b> Settings → 「進階」 (Advanced), press 「看現況」 (Refresh): the 「這台機器」 (This machine) list shows what the application can and cannot reach on this computer — the data folder and its databases, git, whether the local model service answers, and more.</li>
+    <li><b>Run the health check.</b> Settings → 「備份與資料」 (Backup and data), press 「看現況」 (Refresh) at the top: the 「體檢」 (Health check) row lists what this computer is missing, such as Node, git, Ollama or the data folder.</li>
     <li><b>If an <code>agent</code> step or a chat failed:</b> for a local model, confirm the Ollama service is running and that the model name is written as <code>ollama/&lt;model&gt;</code>; for a cloud model, confirm under Settings → 「模型與金鑰」 (Models and keys) that the provider's API key is stored and is not switched off or revoked.</li>
   </ul>
 
-  <h3 id="en-2">2. Report a bug</h3>
+  <h3 id="en-faq">2. Frequently asked questions</h3>
+  <dl class="faq">
+    <dt>Can I try it without an API key?</dt>
+    <dd>Yes. A local model through Ollama needs no key and costs nothing: install Ollama, keep it running, and pick a model marked 「本機」 (local) in the model menu. On the new-task page, 「常用的開頭」 (starting points) includes 「示範：不需要金鑰的一趟」, a demo run that needs no key.</dd>
+    <dt>Which cloud models can tasks use?</dt>
+    <dd>DeepSeek, Anthropic, OpenAI, Google Gemini, xAI (Grok), Mistral, Moonshot (Kimi), Meta, Alibaba Cloud Model Studio (DashScope) and Zhipu (Z.ai) with your own API key, or the GitHub Copilot subscription you already have. Keys are stored encrypted in the vault on this computer (Settings → 「模型與金鑰」, Models and keys). The provider bills you directly.</dd>
+    <dt>How do I keep spending under control?</dt>
+    <dd>Every task has a budget cap that covers all its runs together. Starting a task always shows a desktop confirmation, and a chat asks before it sends to a paid model. Unattended mode has its own daily cap. 「今天花了多少」 (Spent today) on the start page estimates today's spending from the prices you set; it is an estimate, not the provider's bill. Before a run, 「換模型比一比」 (Compare models) estimates what the plan would cost with other models.</dd>
+    <dt>Can the AI break my project?</dt>
+    <dd>Each seat works in a scratch folder or its own git branch. Landing work back, pushing to a remote and destructive commands always stop and wait for your approval, even with 「改東西前先問我」 (Ask me before changing things) turned off. After a run you can rewind it to a fork point, or start a new run from that point.</dd>
+    <dt>How do I stop everything at once?</dt>
+    <dd>Press 「全部停」 (Stop all) at the top. It turns off unattended mode and auto-resume, stops running tasks, chats, roundtables and re-reviews, and rejects every approval that is waiting. It only stops things, so it does not ask for confirmation.</dd>
+    <dt>Where is my data, and how do I back it up?</dt>
+    <dd>Everything stays on this computer (the folders are listed under Known limitations below). Under Settings → 「備份與資料」 (Backup and data) you can create a backup, check one and restore one. A backup is also made automatically the first time you open the application each day and before a version change; the automatic ones keep the latest seven. Backups sit in the <code>ai-team-os-backups</code> folder next to the data folder, so you can copy them elsewhere for safekeeping.</dd>
+    <dt>A local model does not answer, or answers with nothing.</dt>
+    <dd>Check that Ollama is running and that the model is written as <code>ollama/&lt;model&gt;</code>. The health check under Settings → 「備份與資料」 shows whether Ollama answers.</dd>
+    <dt>Are packages and plug-in tools safe to install?</dt>
+    <dd>Packages come from an <code>.atm</code> file or from the official package catalog (Beta). Before installing, the application shows the signature, the trust level, the permissions and the contents, and asks you to confirm. A package that is unsigned, or signed by a key that is not on the trust list, installs only in developer mode. Plug-in tools run in a sandbox: they cannot reach your files, the network, other programs or your keys, and see only the input you give them. Nothing is downloaded or updated on its own.</dd>
+    <dt>How do I hand work over to someone else?</dt>
+    <dd>Open the run and use 「交給下一個人（交接包）」 (Hand over) to build a handoff package. Export it as a file, or post it to a GitHub issue or pull request (this needs a GitHub token). The other person receives it in 「交接收件匣」 (Handoff inbox) under 「我的任務」 (My tasks) and accepts it or sends it back. There is no cloud sync and no team account.</dd>
+    <dt>Does the application update itself?</dt>
+    <dd>The Microsoft Store build gets updates through the Store. The direct-download build tells you when a newer version exists; you download and install it yourself.</dd>
+  </dl>
+
+  <h3 id="en-2">3. Report a bug</h3>
   <p>Send the report to <a href="mailto:linsevenlight@gmail.com">linsevenlight@gmail.com</a> with the subject line <code>[ai-team-os] bug</code>.</p>
   <p class="todo">待補 — a public issue tracker will be linked here once it is open.</p>
   <p>Please include:</p>
   <ul>
     <li>ai-team-os version (shown on the top line of Settings after you press 「看現況」);</li>
     <li>Windows version and edition;</li>
-    <li>the step kind that failed — <code>command</code>, <code>write_file</code>, <code>git_commit</code>, <code>merge</code>, <code>land</code>, <code>push</code>, <code>agent</code>, <code>http</code> or <code>browser</code> — or that it happened in a chat;</li>
+    <li>the step kind that failed — <code>command</code>, <code>write_file</code>, <code>git_commit</code>, <code>merge</code>, <code>land</code>, <code>push</code>, <code>agent</code>, <code>http</code>, <code>browser</code> or <code>plugin</code> (plug-in tool) — or that it happened in a chat;</li>
     <li>the run identifier, if the failure happened during a run;</li>
     <li>steps to reproduce, starting from a fresh launch;</li>
     <li>what you expected, and what happened instead;</li>
@@ -158,9 +185,9 @@
     <p><b>Never include</b> API keys, access tokens, passwords, webhook URLs, private prompts, personal information or confidential project content. Replace anything sensitive with a placeholder before sending.</p>
   </div>
 
-  <h3 id="en-3">3. Report inappropriate AI-generated content</h3>
+  <h3 id="en-3">4. Report inappropriate AI-generated content</h3>
   <p>An <code>agent</code> step or a chat generates text with a model. That output is not reviewed in advance and can be inaccurate, offensive or otherwise unsuitable. If you receive AI-generated content you consider inappropriate, report it.</p>
-  <p><b>How to report, from inside the application:</b> <b>Settings</b> → <b>「隱私與回報」</b> (Privacy and reporting) → <b>Report inappropriate AI output</b> (「回報不當的 AI 產出」).</p>
+  <p><b>How to report, from inside the application:</b> <b>Settings</b> → <b>「隱私與回報」</b> (Privacy and reporting), then open <b>「回報 AI 講錯話…」</b> (Report what the AI got wrong).</p>
   <ol>
     <li>Pick one of six reasons: dangerous, hateful, sexual, deceptive, privacy-related, other.</li>
     <li>Optionally fill in the run identifier and the step identifier, and write a short note about what happened.</li>
@@ -171,20 +198,20 @@
   <p><b>This release has no reporting server.</b> A button that pretends to have sent something is worse than no button, so the application produces a file and says so. Attach that file to an e-mail to <a href="mailto:linsevenlight@gmail.com">linsevenlight@gmail.com</a> with the subject line <code>[ai-team-os] AI content report</code>. If you cannot open the application, send the same details by e-mail directly.</p>
   <p><b>What happens next.</b> Each report gets a reply quoting its report identifier. Reports are triaged by severity, and the outcome is recorded and sent back to you. Where the problem comes from the model service you configured rather than from ai-team-os, the reply will say so and point to that service's own reporting channel.</p>
 
-  <h3 id="en-4">4. Security vulnerabilities</h3>
+  <h3 id="en-4">5. Security vulnerabilities</h3>
   <p>Email <a href="mailto:linsevenlight@gmail.com">linsevenlight@gmail.com</a> with the subject line <code>[ai-team-os] security</code>. Please do not post a vulnerability in a public thread before it has been fixed. Describe the issue, the affected version, and the impact; a proof of concept is welcome but must not contain real secrets.</p>
 
-  <h3 id="en-5">5. Privacy questions</h3>
+  <h3 id="en-5">6. Privacy questions</h3>
   <p>See the <a href="../privacy/">privacy policy</a>. In short: the application runs locally, has no account, sends no telemetry, and sends data only in ways you set up yourself: task steps you wrote, plans you ask an AI to draft, chats with a cloud model, notifications you switched on, update checks you run, and background images you download from a web address. Questions to the same address, subject line <code>[ai-team-os] privacy</code>.</p>
 
-  <h3 id="en-6">6. Known limitations</h3>
+  <h3 id="en-6">7. Known limitations</h3>
   <div class="tablebox">
   <table>
     <thead><tr><th>Limitation</th><th>Detail</th></tr></thead>
     <tbody>
       <tr>
         <td>The two distribution channels do not share a data folder</td>
-        <td>The installer build keeps its data in <code>%APPDATA%\ai-team-os</code>. The Microsoft Store (MSIX) build keeps its data in <code>%USERPROFILE%\.ai-team-os</code> instead, because MSIX virtualises writes to <code>%APPDATA%</code> and deletes them on uninstall. If you move from one channel to the other, the new build starts with an empty data folder: it does not see your existing vault, runs or artifacts. To have both builds use the same data, set the <code>TEAMOS_HOME</code> environment variable to one folder outside <code>%APPDATA%</code>; the Store build must not use a folder under <code>%APPDATA%</code>, for the reason just given, and its health check flags it if it does. The installed builds cannot create or restore a backup from the screen in this version; <code>npm run backup</code> exists only when you run the application from source code.</td>
+        <td>The installer build keeps its data in <code>%APPDATA%\ai-team-os</code>. The Microsoft Store (MSIX) build keeps its data in <code>%USERPROFILE%\.ai-team-os</code> instead, because MSIX virtualises writes to <code>%APPDATA%</code> and deletes them on uninstall. If you move from one channel to the other, the new build starts with an empty data folder: it does not see your existing vault, runs or artifacts. To have both builds use the same data, set the <code>TEAMOS_HOME</code> environment variable to one folder outside <code>%APPDATA%</code>; the Store build must not use a folder under <code>%APPDATA%</code>, for the reason just given, and its health check flags it if it does. Backups can be created, checked and restored under Settings → 「備份與資料」 (Backup and data) in every build.</td>
       </tr>
       <tr>
         <td>No model is bundled for <code>agent</code> steps</td>
@@ -204,11 +231,11 @@
       </tr>
       <tr>
         <td>Single user, single machine</td>
-        <td>No cloud sync, no shared workspace, no team accounts, no remote administration.</td>
+        <td>No cloud sync, no shared workspace, no team accounts, no remote administration. To pass work on, use a handoff package (a file, or a post to a GitHub issue or pull request).</td>
       </tr>
       <tr>
-        <td>No add-on store, no third-party code</td>
-        <td>A task specification is data, not code. You can install task-template packages (<code>.atm</code> files you pick from your own drive) under Settings → 「功能模組」 → 「套件」; a package holds templates only, and nothing is downloaded. There is no add-on store and no way to load third-party code.</td>
+        <td>Packages must be signed; plug-in tools run in a sandbox</td>
+        <td>A package (<code>.atm</code>) can carry task templates, themes, plug-in tools and skills. You install one from a file on your own drive, or from the official package catalog (Beta, first-party signed) under Settings → 「功能模組」 (Feature modules) → 「顯示進階選項」 (Show advanced options). Unsigned packages, or packages signed by a key that is not on the trust list, install only in developer mode. Plug-in tools run in a sandbox with no access to files, the network, other programs or keys. Fetching the catalog reads a list only; a package is downloaded only when you ask for that one, and it must match the catalog. Nothing installs or updates on its own.</td>
       </tr>
       <tr>
         <td><code>browser</code> steps take verbs, not scripts</td>
@@ -222,16 +249,16 @@
   </table>
   </div>
 
-  <h3 id="en-7">7. Versions and updates</h3>
+  <h3 id="en-7">8. Versions and updates</h3>
   <ul>
     <li><b>Current version:</b> 0.3.4.</li>
     <li><b>Microsoft Store channel:</b> updates arrive through the Store once a new submission is published.</li>
     <li><b>Direct-download channel:</b> the application checks whether a newer release exists and tells you. You download and install it yourself.</li>
-    <li><b>Before updating:</b> the data folder carries a version of its own, so an upgrade knows what it is reading. In this version backups are created and restored with the command-line tool that comes with the source code; the installed builds can check an existing backup under Settings → 「備份與資料」 (Backup and data).</li>
+    <li><b>Before updating:</b> the data folder carries a version of its own, so an upgrade knows what it is reading. A backup is made automatically before a version change; you can also create, check and restore backups under Settings → 「備份與資料」 (Backup and data).</li>
     <li class="todo">待補 — a public release-notes page will be linked here.</li>
   </ul>
 
-  <h3 id="en-8">8. Contact summary</h3>
+  <h3 id="en-8">9. Contact summary</h3>
   <div class="tablebox">
   <table>
     <thead><tr><th>What</th><th>Where</th><th>Subject line</th></tr></thead>
@@ -255,31 +282,56 @@
 
   <ol class="toc">
     <li><a href="#zh-1">一、回報之前先做這幾件事</a></li>
-    <li><a href="#zh-2">二、回報問題</a></li>
-    <li><a href="#zh-3">三、回報不當的 AI 生成內容</a></li>
-    <li><a href="#zh-4">四、安全漏洞</a></li>
-    <li><a href="#zh-5">五、隱私問題</a></li>
-    <li><a href="#zh-6">六、已知限制</a></li>
-    <li><a href="#zh-7">七、版本與更新</a></li>
-    <li><a href="#zh-8">八、聯絡方式一覽</a></li>
+    <li><a href="#zh-faq">二、常見問題</a></li>
+    <li><a href="#zh-2">三、回報問題</a></li>
+    <li><a href="#zh-3">四、回報不當的 AI 生成內容</a></li>
+    <li><a href="#zh-4">五、安全漏洞</a></li>
+    <li><a href="#zh-5">六、隱私問題</a></li>
+    <li><a href="#zh-6">七、已知限制</a></li>
+    <li><a href="#zh-7">八、版本與更新</a></li>
+    <li><a href="#zh-8">九、聯絡方式一覽</a></li>
   </ol>
 
   <h3 id="zh-1">一、回報之前先做這幾件事</h3>
   <p>大部分的回報，先做這幾件事就能解決：</p>
   <ul>
     <li><b>先在程式裡查。</b>側邊欄「設定」上面的「使用手冊」，一條一條寫了每個功能能做什麼、怎麼做、要注意什麼；按 <b>Ctrl+K</b>（「找東西」）可以直接跳到任何一頁、任何一塊設定或手冊的任何一章。剛開始用的話，開始頁最上面的「先做這 3 步」（連上一個 AI 模型、建一個專案、試跑一次任務）會照這台電腦現在的狀態自己打勾。</li>
-    <li><b>跑一次體檢。</b>設定 →「進階」，按「看現況」，「這台機器」那一段會列出在這台電腦上哪些東西接得到、哪些接不到：資料家和裡面的資料庫、git、本機模型服務有沒有回應等等。</li>
+    <li><b>跑一次體檢。</b>設定 →「備份與資料」，按上面的「看現況」，「體檢」那一列會寫這台電腦缺什麼，例如 Node、git、Ollama、資料家。</li>
     <li><b>如果是 <code>agent</code> 步驟或對話失敗：</b>用本機模型的話，確認 Ollama 服務有在跑，而且模型名稱寫成 <code>ollama/&lt;模型名&gt;</code>；用雲端模型的話，到設定 →「模型與金鑰」確認那一家的 API 金鑰已經存進去，而且沒有被停用或撤銷。</li>
   </ul>
 
-  <h3 id="zh-2">二、回報問題</h3>
+  <h3 id="zh-faq">二、常見問題</h3>
+  <dl class="faq">
+    <dt>沒有 API 金鑰也能試嗎？</dt>
+    <dd>可以。本機的 Ollama 不用金鑰、不花錢：裝好 Ollama、讓它開著，在模型選單選標著「本機」的那幾顆。新任務頁的「常用的開頭」也有一份「示範：不需要金鑰的一趟」。</dd>
+    <dt>任務可以用哪些雲端模型？</dt>
+    <dd>DeepSeek、Anthropic、OpenAI、Google Gemini、xAI（Grok）、Mistral、Moonshot（Kimi）、Meta、阿里雲百鍊（DashScope）、智譜（Z.ai），用你自己的金鑰；或是你本來就有訂閱的 GitHub Copilot。金鑰加密存在這台電腦的 Vault（設定 →「模型與金鑰」），費用由那一家直接跟你收。</dd>
+    <dt>怎麼避免花太多錢？</dt>
+    <dd>每個任務都有預算上限，每一趟加起來算。開始一個任務一定會跳桌面確認視窗，對話要送給付費模型之前也會先問。無人值守另外有每天的上限。開始頁的「今天花了多少」照你設的價目估算今天的花費（是估算，不是帳單）。開跑前可以按「換模型比一比」，看整份計畫換成別的模型大概要多少。</dd>
+    <dt>AI 會不會把我的專案改壞？</dt>
+    <dd>每一席都在暫存資料夾或自己的 git 分支裡做事。合併回去（落地）、推到遠端、破壞性的指令，一定停下來等你批准；關掉「改東西前先問我」也一樣。跑完的一趟可以撤回到某個分岔點，或從那個點另外開一趟。</dd>
+    <dt>想一次停下所有東西？</dt>
+    <dd>按頂部的「全部停」：無人值守、自動續跑關掉，正在跑的任務、對話、圓桌、再審議停下，在等的批准一律拒絕。它只停不開，所以不會跳確認視窗。</dd>
+    <dt>資料存在哪裡？怎麼備份？</dt>
+    <dd>全部存在這台電腦（資料夾位置見下面「已知限制」第一列）。設定 →「備份與資料」可以建一份備份、檢查、還原；每天第一次開程式、換版本之前也會自動建一份，自動的只留最新 7 份。備份放在資料家旁邊的 <code>ai-team-os-backups</code> 資料夾，要另外保存就複製到別的地方。</dd>
+    <dt>本機模型沒反應，或回空白？</dt>
+    <dd>先確認 Ollama 有開著，模型名稱寫成 <code>ollama/&lt;模型名&gt;</code>。設定 →「備份與資料」的體檢會寫 Ollama 有沒有回應。</dd>
+    <dt>套件和外掛工具裝了安全嗎？</dt>
+    <dd>套件從 <code>.atm</code> 檔或官方的套件目錄（Beta）安裝。裝之前會列出簽章、信任等級、權限和內容，要你確認；沒簽章、或簽的鑰匙不在信任清單上的，只有開發者模式裝得進去。外掛工具在沙箱裡跑，碰不到檔案、網路、別的程式和金鑰，只拿得到你給它的輸入。套件不會自己下載或更新。</dd>
+    <dt>怎麼把工作交給別人？</dt>
+    <dd>打開那一趟，按「交給下一個人（交接包）」組一份交接包，匯出成檔交給對方，或貼到 GitHub 的 Issue／PR（要先存 GitHub token）。對方在「我的任務」的「交接收件匣」收下，選接手或退回。沒有雲端同步，也沒有團隊帳號。</dd>
+    <dt>程式會自己更新嗎？</dt>
+    <dd>Microsoft Store 版由 Store 推送更新。直接下載的版本只會告訴你有新版本，下載和安裝由你自己來。</dd>
+  </dl>
+
+  <h3 id="zh-2">三、回報問題</h3>
   <p>寄到 <a href="mailto:linsevenlight@gmail.com">linsevenlight@gmail.com</a>，主旨開頭寫 <code>[ai-team-os] bug</code>。</p>
   <p class="todo">待補 —— 公開的問題追蹤頁開放後會放在這裡。</p>
   <p>請附上：</p>
   <ul>
     <li>ai-team-os 版本（在設定頁按「看現況」，最上面那一行就有）；</li>
     <li>Windows 版本與版本類型；</li>
-    <li>出問題的步驟種類 —— <code>command</code>、<code>write_file</code>、<code>git_commit</code>、<code>merge</code>、<code>land</code>、<code>push</code>、<code>agent</code>、<code>http</code> 或 <code>browser</code>，或是在對話裡出的問題；</li>
+    <li>出問題的步驟種類 —— <code>command</code>、<code>write_file</code>、<code>git_commit</code>、<code>merge</code>、<code>land</code>、<code>push</code>、<code>agent</code>、<code>http</code>、<code>browser</code> 或 <code>plugin</code>（外掛工具），或是在對話裡出的問題；</li>
     <li>如果是執行途中出事，附上該次執行編號；</li>
     <li>從重新啟動程式開始算的重現步驟；</li>
     <li>你預期會發生什麼、實際發生了什麼；</li>
@@ -289,9 +341,9 @@
     <p><b>絕對不要附上</b>API 金鑰、存取 token、密碼、webhook 網址、私人 prompt、個人資料或機密專案內容。敏感的部分寄出前先換成佔位符號。</p>
   </div>
 
-  <h3 id="zh-3">三、回報不當的 AI 生成內容</h3>
+  <h3 id="zh-3">四、回報不當的 AI 生成內容</h3>
   <p><code>agent</code> 步驟和對話會用模型即時產生文字。那些輸出沒有經過事前審閱，可能不正確、可能冒犯人、也可能不適合。如果你收到你認為不當的 AI 生成內容，請回報。</p>
-  <p><b>怎麼回報，直接在程式裡做：</b>設定 →「<b>隱私與回報</b>」→「<b>回報不當的 AI 產出</b>」。</p>
+  <p><b>怎麼回報，直接在程式裡做：</b>設定 →「<b>隱私與回報</b>」，打開「<b>回報 AI 講錯話…</b>」。</p>
   <ol>
     <li>從六個理由裡選一個：危險或可能造成傷害、仇恨或騷擾、性內容、詐騙或誤導、隱私、其他。</li>
     <li>可以補上該次執行編號與步驟編號，再寫幾句說明。</li>
@@ -302,20 +354,20 @@
   <p><b>這一版沒有回報伺服器。</b>一個「假裝已經送出去了」的按鈕，比沒有按鈕更糟，所以程式產生的是一個檔案，而且會直說。把那個檔附在信裡寄到 <a href="mailto:linsevenlight@gmail.com">linsevenlight@gmail.com</a>，主旨開頭寫 <code>[ai-team-os] AI content report</code>。如果你打不開程式，直接把同樣的內容寫在信裡寄過來也可以。</p>
   <p><b>後續怎麼處理。</b>每一筆回報都會回信並引用它的回報編號。回報依嚴重程度分級處理，處置結果會記錄下來並回覆給你。如果問題來自你自己設定的模型服務、不是來自 ai-team-os，回信會說明，並指出該服務自己的回報管道。</p>
 
-  <h3 id="zh-4">四、安全漏洞</h3>
+  <h3 id="zh-4">五、安全漏洞</h3>
   <p>寄到 <a href="mailto:linsevenlight@gmail.com">linsevenlight@gmail.com</a>，主旨開頭寫 <code>[ai-team-os] security</code>。修好之前請不要把漏洞貼在公開討論串。請描述問題、受影響的版本與影響範圍；歡迎附概念驗證，但裡面不可以有真實祕密。</p>
 
-  <h3 id="zh-5">五、隱私問題</h3>
+  <h3 id="zh-5">六、隱私問題</h3>
   <p>請看<a href="../privacy/">隱私權政策</a>。簡短講：這支程式跑在本機、沒有帳號、不送遙測，資料只會從你自己設定好的地方送出去：你寫的任務步驟、你按「讓 AI 排步驟」送出的那一句、你跟雲端模型的對話、你打開的通知、你按下的檢查更新，以及你貼網址下載的背景圖。有問題寄同一個信箱，主旨開頭寫 <code>[ai-team-os] privacy</code>。</p>
 
-  <h3 id="zh-6">六、已知限制</h3>
+  <h3 id="zh-6">七、已知限制</h3>
   <div class="tablebox">
   <table>
     <thead><tr><th>限制</th><th>說明</th></tr></thead>
     <tbody>
       <tr>
         <td>兩條通路的資料夾不共用</td>
-        <td>安裝檔版本的資料放在 <code>%APPDATA%\ai-team-os</code>；Microsoft Store（MSIX）版本放在 <code>%USERPROFILE%\.ai-team-os</code>。會分開是因為 MSIX 會把寫進 <code>%APPDATA%</code> 的東西虛擬化，而且解除安裝時一起刪掉。所以你如果從一條通路換到另一條，新版本會從一個空的資料夾開始 —— 看不到你原本的金鑰、執行紀錄與產物。要讓兩邊用同一份資料，請把 <code>TEAMOS_HOME</code> 環境變數設成 <code>%APPDATA%</code> 以外的同一個資料夾；商店版不能指到 <code>%APPDATA%</code> 底下（原因就是前面講的虛擬化），指過去的話體檢會標出來。這一版的安裝版沒辦法從畫面上建備份或還原；<code>npm run backup</code> 只有從原始碼執行時才有。</td>
+        <td>安裝檔版本的資料放在 <code>%APPDATA%\ai-team-os</code>；Microsoft Store（MSIX）版本放在 <code>%USERPROFILE%\.ai-team-os</code>。會分開是因為 MSIX 會把寫進 <code>%APPDATA%</code> 的東西虛擬化，而且解除安裝時一起刪掉。所以你如果從一條通路換到另一條，新版本會從一個空的資料夾開始 —— 看不到你原本的金鑰、執行紀錄與產物。要讓兩邊用同一份資料，請把 <code>TEAMOS_HOME</code> 環境變數設成 <code>%APPDATA%</code> 以外的同一個資料夾；商店版不能指到 <code>%APPDATA%</code> 底下（原因就是前面講的虛擬化），指過去的話體檢會標出來。每一種安裝方式都可以在設定 →「備份與資料」建備份、檢查、還原。</td>
       </tr>
       <tr>
         <td><code>agent</code> 步驟不附模型</td>
@@ -335,11 +387,11 @@
       </tr>
       <tr>
         <td>單人單機</td>
-        <td>沒有雲端同步、沒有共用工作區、沒有團隊帳號、沒有遠端管理。</td>
+        <td>沒有雲端同步、沒有共用工作區、沒有團隊帳號、沒有遠端管理。要把工作交給別人，用交接包（匯出成檔，或貼到 GitHub 的 Issue／PR）。</td>
       </tr>
       <tr>
-        <td>沒有附加元件商店，也不載入第三方程式</td>
-        <td>任務規格是資料，不是程式。你可以在設定 →「功能模組」的「套件」，從自己的硬碟挑套件檔（<code>.atm</code>）來裝任務範本；套件裡只有範本，程式也不會從網路下載套件。沒有附加元件商店，也沒有載入第三方程式的機制。</td>
+        <td>套件要簽章，外掛工具在沙箱裡跑</td>
+        <td>套件（<code>.atm</code>）可以帶任務範本、主題、外掛工具和技能。從自己硬碟上的檔安裝，或從官方的套件目錄（Beta，第一方簽過名）安裝，位置在設定 →「功能模組」打開「顯示進階選項」。沒簽章、或簽的鑰匙不在信任清單上的套件，只有開發者模式裝得進去。外掛工具在沙箱裡跑，碰不到檔案、網路、別的程式和金鑰。抓目錄只讀一份清單；按了才下載那一個套件，下載下來要跟目錄對得上。套件不會自己安裝或更新。</td>
       </tr>
       <tr>
         <td><code>browser</code> 步驟收動詞，不收腳本</td>
@@ -353,16 +405,16 @@
   </table>
   </div>
 
-  <h3 id="zh-7">七、版本與更新</h3>
+  <h3 id="zh-7">八、版本與更新</h3>
   <ul>
     <li><b>目前版本：</b>0.3.4。</li>
     <li><b>Microsoft Store 通路：</b>新的 submission 發布後，更新由 Store 推送。</li>
     <li><b>直接下載通路：</b>程式會檢查有沒有新版本並告訴你，下載與安裝由你自己來。</li>
-    <li><b>更新前：</b>資料家本身帶版本，升級時知道自己在讀什麼。這一版建備份、還原要用原始碼附的命令列工具；安裝版可以在設定 →「備份與資料」驗一份現成的備份。</li>
+    <li><b>更新前：</b>資料家本身帶版本，升級時知道自己在讀什麼。換版本之前會自動建一份備份；也可以在設定 →「備份與資料」自己建、檢查、還原。</li>
     <li class="todo">待補 —— 公開的版本說明頁會放在這裡。</li>
   </ul>
 
-  <h3 id="zh-8">八、聯絡方式一覽</h3>
+  <h3 id="zh-8">九、聯絡方式一覽</h3>
   <div class="tablebox">
   <table>
     <thead><tr><th>事由</th><th>寄到</th><th>主旨開頭</th></tr></thead>
