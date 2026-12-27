@@ -108,9 +108,9 @@
     <span class="zh">ai-team-os 使用者支援</span>
   </h1>
   <div class="meta">
-    <b>Last updated / 最後更新日期：</b>2026-11-12<br>
+    <b>Last updated / 最後更新日期：</b>2026-12-27<br>
     <b>Publisher / 發行者：</b>te56789<br>
-    <b>Current version / 目前版本：</b>0.3.5<br>
+    <b>Current version / 目前版本：</b>1.0.0<br>
     <b>Support email / 支援信箱：</b><a href="mailto:linsevenlight@gmail.com">linsevenlight@gmail.com</a>
   </div>
   <div class="langbar">
@@ -245,13 +245,49 @@
         <td>Updates are not installed automatically</td>
         <td>The update check tells you a newer version exists. It does not download or install it for you. This is deliberate.</td>
       </tr>
+      <tr>
+        <td>Models without a price do not count toward spending limits</td>
+        <td>Roundtable and task spending limits can only stop a call when they know what it costs. Calls to a model that is not in the price table are sent but not counted toward the limit, even after the budget is used up, and the summary at the end says how many were not counted; time and round limits still apply. For a task tied to a project with a monthly budget, the project gate blocks models without a price and does not send the call; a roundtable or chat started from the window is not tied to a project, so to stop such calls there, use a model that has a price. The task budget covers pay-per-use APIs only: subscription seats are limited by that provider's own quota, and local models cost nothing. Chat usage is only recorded, with no spending limit.</td>
+      </tr>
+      <tr>
+        <td>Microphone sessions are not recorded in the run history</td>
+        <td>When you use 「按住說話」 (hold to talk) in the chat box, when the microphone was on and for how long is not written to the run history. The audio itself is not saved either.</td>
+      </tr>
+      <tr>
+        <td>Handoff packages are made on request</td>
+        <td>A finished task does not produce a handoff package by itself. Open the run, choose 「⋯」 → 「交給下一個人（交接包）」 (hand over to the next person) at the top right, then press 「組一份」 (make one).</td>
+      </tr>
+      <tr>
+        <td>What a module or plug-in error affects</td>
+        <td>Built-in modules run in the same process as the main program: most errors only stop that one feature, but a few errors inside a module make the whole program log the error and exit. A third-party plug-in that crashes or times out fails only that call; one that keeps crashing is not quarantined automatically, so uninstall that package.</td>
+      </tr>
+      <tr>
+        <td>Packages cannot depend on each other</td>
+        <td>A package cannot declare that it needs another package, and the app does not install a missing one first.</td>
+      </tr>
+      <tr>
+        <td>Limits of key redaction</td>
+        <td>The installed app has no command line, so old key values left in the data folder cannot be wiped in the app window: in Settings, press 「疑似外洩…」 (suspected leak) on that key, which blocks that version of the value from being used, revoke the old key on the provider's site, then press 「換一把（外洩）」 (replace after a leak) to store the new one. Headers you write into the notification settings yourself (for example Authorization) are settings, not content: the leak checks do not look at them. If a borrowed key value is written into a file, the merge is blocked and recorded, but the local record of artifacts still holds that copy.</td>
+      </tr>
+      <tr>
+        <td>Approving a project command approves the project's scripts</td>
+        <td>Approving a command such as <code>npm test</code> approves running the scripts in the project's <code>package.json</code>. A package manager called directly in a script is listed for you to check; one hidden behind <code>node -e</code> or in another script file is not detected. The confirmation window lists the scripts that will run (up to 10), so read them before you approve.</td>
+      </tr>
+      <tr>
+        <td>Limits of resuming after an interruption</td>
+        <td>Command and plug-in steps are run again when a run resumes, and so is an AI step that left no non-empty output file, because the app cannot tell how far they got; for steps that change an outside system, add a step after them that checks the result. If the program is killed (a crash or a forced shutdown) just before sending an outside request, or after an unsafe request (such as POST or DELETE) has clearly failed but before the result is recorded, resuming asks you first, because the app does not know whether the request went out or was recorded; a normal close or Stop does not cause this. A step you marked 「對面確實做了」 (the other side did it) is not machine evidence: an acceptance check attached to it gives 「要再改」 (needs more work), so attach acceptance to the later step that checks the result. A task that was running when you closed the app shows 「沒有結論」 (no conclusion) in the list, and its details give the reason as a crash. It did not actually crash: the app cannot yet tell a normal close from a crash. The task can still be resumed.</td>
+      </tr>
+      <tr>
+        <td>Large PDFs and web pages, and MCP servers</td>
+        <td>PDF and web page text extraction runs on the main program's thread, and a single stretch of that work cannot be interrupted; a 20 MB web page can briefly use one or two hundred MB of memory. If an MCP server is started through a launcher that exits first, the app cannot stop the program left behind; end it in Task Manager.</td>
+      </tr>
     </tbody>
   </table>
   </div>
 
   <h3 id="en-7">8. Versions and updates</h3>
   <ul>
-    <li><b>Current version:</b> 0.3.5.</li>
+    <li><b>Current version:</b> 1.0.0.</li>
     <li><b>Microsoft Store channel:</b> updates arrive through the Store once a new submission is published.</li>
     <li><b>Direct-download channel:</b> the application checks whether a newer release exists and tells you. You download and install it yourself.</li>
     <li><b>Before updating:</b> the data folder carries a version of its own, so an upgrade knows what it is reading. A backup is made automatically before a version change; you can also create, check and restore backups under Settings → 「備份與資料」 (Backup and data).</li>
@@ -401,13 +437,49 @@
         <td>更新不會自動安裝</td>
         <td>更新檢查只會告訴你有新版本，不會幫你下載或安裝。這是刻意的。</td>
       </tr>
+      <tr>
+        <td>沒有價目的模型不算進花費上限</td>
+        <td>圓桌和任務的花費上限，要知道每一次花多少才擋得住。用到價目表裡沒有的模型時，那幾次照送、算不進上限，預算用完了也一樣，結束時會告訴你有幾次沒算到；時間和輪數上限照樣有效。帶專案的任務，如果專案設了本月預算，專案關卡會擋下沒有價目的模型，不會送出去；從畫面開的圓桌和對話不帶專案，擋不到，要擋就改用有價目的模型。任務預算只管按用量計費的 API：訂閱方案看的是那一家自己的額度，本機模型不花錢。對話只記帳，沒有花費上限。</td>
+      </tr>
+      <tr>
+        <td>麥克風使用時段不記進執行紀錄</td>
+        <td>用聊天框的「按住說話」時，麥克風什麼時候開、開了多久，不會寫進執行紀錄；錄音本身也不存檔。</td>
+      </tr>
+      <tr>
+        <td>交接包要自己組</td>
+        <td>任務跑完不會自動產生交接包。要交接時，打開那一趟，按右上角「⋯」→「交給下一個人（交接包）」，再按「組一份」。</td>
+      </tr>
+      <tr>
+        <td>模組和外掛出錯的影響範圍</td>
+        <td>內建模組跟主程式在同一個行程裡跑：大部分的錯誤只會讓那一項功能停掉，少數模組內部的錯誤會讓整個程式記下錯誤後結束。第三方外掛當掉或逾時只算那一次失敗，一直當掉也不會被自動隔離，請把那個套件解除安裝。</td>
+      </tr>
+      <tr>
+        <td>套件之間沒有相依關係</td>
+        <td>一個套件不能宣告它需要另一個套件，App 也不會幫你先裝缺的那一個。</td>
+      </tr>
+      <tr>
+        <td>金鑰遮蔽的邊界</td>
+        <td>安裝版沒有命令列，不能從畫面清掉資料家裡留下的舊金鑰明文：請在設定頁那一把按「疑似外洩…」（那一版的值會被封鎖、不會再被用），到那一家的網站撤銷舊金鑰，再按「換一把（外洩）」換上新的。通知設定裡自己填的標頭（例如 Authorization）算設定、不算內容，外洩檢查不看它。借來的金鑰值如果被寫進檔案，合併時會被擋下並記一筆，但本機保存的產物紀錄裡仍有那一份。</td>
+      </tr>
+      <tr>
+        <td>批准執行專案指令，等於批准專案的腳本</td>
+        <td>批准執行 <code>npm test</code> 這類指令，就是批准執行專案 <code>package.json</code> 裡寫的腳本。腳本裡直接寫的套件管理工具會列出來請你看；藏在 <code>node -e</code> 或另一支腳本檔裡的，App 看不出來。確認視窗會列出要跑的腳本（最多 10 支），批准前請先看過。</td>
+      </tr>
+      <tr>
+        <td>中斷後續跑的邊界</td>
+        <td>指令和外掛步驟續跑時會重做那一步，AI 步驟沒有留下內容不是空的產物檔時也會重做，因為 App 看不出它們做到哪裡；會改到外部系統的步驟，建議後面加一步去查結果。程式在送出外部請求的前一刻被強制結束（當機、強制關機），或是不安全的請求（例如 POST、DELETE）已經確定失敗、還沒記下結果就被強制結束，續跑時都會先請你確認，因為 App 不知道那一下送出去沒有、記下來沒有；正常關閉、按停止時不會這樣。你按「對面確實做了」的步驟不算機器證據，驗收條件掛在那一步的話，結果會是「要再改」，請把驗收掛在後面查結果的步驟。關閉 App 時正在跑的任務，清單上會顯示「沒有結論」，點開看原因寫的是崩潰收場（不是真的當掉，是 App 目前分不出正常關閉和當掉），一樣可以續跑。</td>
+      </tr>
+      <tr>
+        <td>大型 PDF、網頁與 MCP 伺服器</td>
+        <td>PDF 和網頁轉文字跟主程式在同一條執行緒，其中一段運算跑起來就停不下來；20 MB 的網頁可能一下子用掉一兩百 MB 記憶體。MCP 伺服器如果是啟動器再開出來的程式，啟動器先結束的話，留下來的那個程式 App 收不到，要用工作管理員結束。</td>
+      </tr>
     </tbody>
   </table>
   </div>
 
   <h3 id="zh-7">八、版本與更新</h3>
   <ul>
-    <li><b>目前版本：</b>0.3.5。</li>
+    <li><b>目前版本：</b>1.0.0。</li>
     <li><b>Microsoft Store 通路：</b>新的 submission 發布後，更新由 Store 推送。</li>
     <li><b>直接下載通路：</b>程式會檢查有沒有新版本並告訴你，下載與安裝由你自己來。</li>
     <li><b>更新前：</b>資料家本身帶版本，升級時知道自己在讀什麼。換版本之前會自動建一份備份；也可以在設定 →「備份與資料」自己建、檢查、還原。</li>
